@@ -1,0 +1,47 @@
+:root{--bg:#070b16;--panel:#0f1629;--line:#1f2a44;--text:#e6ebf5;--mute:#8d9ab5;--teal:#2dd4bf;--violet:#a78bfa;--coral:#fb8c7a;--amber:#f5c069}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.top{padding:28px 0 12px;background:radial-gradient(600px 220px at 15% 0,rgba(45,212,191,.14),transparent),radial-gradient(500px 200px at 90% 10%,rgba(167,139,250,.12),transparent)}
+.kicker{font:600 12px "JetBrains Mono",monospace;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin:0}
+h1{font:700 clamp(32px,8vw,48px)/1.1 Sora,sans-serif;margin:6px 0}
+h1 span{color:var(--teal)}
+h2{font:700 20px Sora,sans-serif;margin:32px 0 10px}
+.lead{color:var(--mute);margin:0 0 10px;max-width:56ch}
+.updated{font:12px "JetBrains Mono",monospace;color:var(--amber);margin:0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+select,input{font:16px "IBM Plex Sans",sans-serif;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+select:focus,input:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.note,.hint{font-size:13px;color:var(--mute);margin:8px 0}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.card small{display:block;color:var(--mute);font-size:12px}
+.card b{font:600 24px "JetBrains Mono",monospace;display:block;margin-top:2px}
+.card .sub{font:12px "JetBrains Mono",monospace;color:var(--mute)}
+.up{color:var(--coral)}.down{color:var(--teal)}.flat{color:var(--mute)}
+.stations{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.st{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.st .pos{font:600 14px "JetBrains Mono",monospace;color:var(--violet);text-align:center}
+.st:first-child{border-color:var(--teal)}
+.st h3{font:500 15px "IBM Plex Sans",sans-serif;margin:0}
+.st p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.st .brand{font:11px "JetBrains Mono",monospace;color:var(--amber);text-transform:uppercase}
+.st .price{font:600 20px "JetBrains Mono",monospace;text-align:right}
+.st .price small{display:block;font:11px "JetBrains Mono",monospace;color:var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:8px}
+.seg button{background:var(--panel);color:var(--mute);border:0;padding:10px 14px;min-height:44px;font:14px "IBM Plex Sans",sans-serif;cursor:pointer}
+.seg button.on{background:var(--teal);color:#04120f;font-weight:500}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;position:relative;touch-action:pan-y}
+.chart svg{width:100%;height:auto;display:block}
+.chart .tip{position:absolute;pointer-events:none;background:#0b1224;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:12px "JetBrains Mono",monospace;white-space:nowrap}
+.legend{font-size:13px;color:var(--mute);margin:8px 0 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 8px}
+.dot.city{background:var(--teal)}.dot.state{background:var(--violet)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.verdict{font:600 18px Sora,sans-serif;margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.verdict.eth{border-color:var(--teal)}.verdict.gas{border-color:var(--amber)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:18px 0 40px;font-size:13px;color:var(--mute)}
+footer a,.hint a{color:var(--teal)}
+@media(min-width:640px){.cards{grid-template-columns:repeat(4,1fr)}}

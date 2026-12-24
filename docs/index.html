@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combustível RO · onde está mais barato em Rondônia</title>
+<meta name="description" content="Preços de gasolina, etanol, diesel e GLP por posto e por cidade em Rondônia, com variação semanal. Dados do levantamento da ANP.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Combustível RO · onde está mais barato em Rondônia">
+<meta property="og:description" content="Ranking de postos por preço, média da cidade x estado, variação semanal e calculadora gasolina ou etanol. Dados da ANP.">
+<meta property="og:image" content="https://gabcrrstt.github.io/combustivel-ro/cover.png">
+<meta property="og:url" content="https://gabcrrstt.github.io/combustivel-ro/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Combustível RO · onde está mais barato em Rondônia">
+<meta name="twitter:description" content="Preços por posto e por cidade em Rondônia, a partir do levantamento semanal da ANP.">
+<meta name="twitter:image" content="https://gabcrrstt.github.io/combustivel-ro/cover.png">
+<meta name="theme-color" content="#070b16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b16'/%3E%3Cpath d='M16 5c4 6 7 9.500 7 14a7 7 0 0 1-14 0c0-4.500 3-8 7-14z' fill='%232dd4bf'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;600&family=Sora:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Rondônia · levantamento semanal da ANP</p>
+    <h1>Combustível <span>RO</span></h1>
+    <p class="lead">Onde o combustível está mais barato, posto a posto e cidade a cidade, e como os preços se mexem semana a semana.</p>
+    <p class="updated" id="updated">carregando…</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Filtros">
+    <label>Cidade
+      <select id="city"></select>
+    </label>
+    <label>Combustível
+      <select id="fuel"></select>
+    </label>
+  </section>
+  <p class="note" id="cities-note"></p>
+
+  <section class="cards" id="cards" aria-live="polite"></section>
+
+  <section>
+    <h2>Postos mais baratos</h2>
+    <p class="hint" id="rank-hint"></p>
+    <ol class="stations" id="stations"></ol>
+  </section>
+
+  <section>
+    <h2>Histórico de preços</h2>
+    <div class="seg" id="range" role="group" aria-label="Período">
+      <button data-w="26">6 meses</button>
+      <button data-w="52" class="on">1 ano</button>
+      <button data-w="9999">Tudo</button>
+    </div>
+    <div class="chart" id="chart"></div>
+    <p class="legend"><i class="dot city"></i><span id="lg-city"></span> <i class="dot state"></i>Rondônia (média do estado)</p>
+    <p class="hint">Preço médio de revenda por semana de pesquisa. Semanas que a ANP não publicou em planilha legível aparecem como linha reta entre os pontos vizinhos.</p>
+  </section>
+
+  <section class="calc">
+    <h2>Gasolina ou etanol?</h2>
+    <div class="calc-grid">
+      <label>Gasolina comum (R$/L)<input id="c-gas" type="number" step="0.01" min="0" inputmode="decimal"></label>
+      <label>Etanol (R$/L)<input id="c-eth" type="number" step="0.01" min="0" inputmode="decimal"></label>
+    </div>
+    <p class="verdict" id="verdict"></p>
+    <p class="hint">Regra dos 70%: o etanol rende, em média, cerca de 70% do que rende a gasolina (menos km por litro). Se o preço do etanol dividido pelo da gasolina for <b>até 0,70</b>, o etanol compensa. Acima disso, abasteça com gasolina. É uma média: o consumo real depende do seu carro. Os campos começam com a média da cidade escolhida e você pode editá-los com os preços do posto onde está.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Aviso:</b> os preços são os coletados pela ANP na data da pesquisa de cada posto e <b>podem ter mudado na bomba</b>. Confirme antes de abastecer.</p>
+    <p>Só aparecem as cidades de Rondônia que a ANP pesquisa: Ariquemes, Cacoal, Ji-Paraná, Pimenta Bueno, Porto Velho e Vilhena. Não há dados de outras cidades.</p>
+    <p>Fonte: <a href="https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas">ANP, Levantamento de Preços de Combustíveis</a> (planilhas semanais “resumo” e “revendas”). Médias, variações e rankings são calculados por este projeto a partir dos valores publicados. Projeto independente, sem vínculo com a ANP.</p>
+    <p><a href="https://github.com/gabcrrstt/combustivel-ro">Código no GitHub</a> · por <a href="https://gabcrrstt.github.io/">Gabrielly Cristine</a></p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
