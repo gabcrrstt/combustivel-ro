@@ -1,0 +1,28 @@
+[project]
+name = "combustivel-ro"
+version = "0.1.0"
+description = "Preços de combustíveis em Rondônia a partir do levantamento semanal da ANP"
+requires-python = ">=3.12"
+dependencies = ["openpyxl>=3.1", "requests>=2.31"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
